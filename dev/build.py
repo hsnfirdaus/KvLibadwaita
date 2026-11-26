@@ -3,7 +3,7 @@ import os
 import shutil
 import json
 
-here = os.getcwd()
+here = os.path.dirname(os.path.abspath(__file__))
 home = os.path.expanduser('~')
 src = os.path.join(here, 'KvLibadwaita')
 dst = os.path.join(home, '.config', 'Kvantum', 'KvLibadwaitaDraft')
