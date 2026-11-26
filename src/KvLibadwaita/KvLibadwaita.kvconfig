@@ -161,10 +161,10 @@ frame.expansion=0
 frame=true
 frame.element=tbutton
 interior.element=tbutton
-frame.top=14
-frame.bottom=14
-frame.left=14
-frame.right=14
+frame.top=9
+frame.bottom=9
+frame.left=9
+frame.right=9
 indicator.element=tarrow
 text.normal.color=#333338
 text.focus.color=#333338
@@ -172,7 +172,7 @@ text.press.color=#333338
 text.toggle.color=#333338
 text.disabled.color=#969699
 text.bold=false
-frame.expansion=28
+frame.expansion=0
 
 [Dock]
 inherits=PanelButtonCommand
