@@ -1,55 +1,79 @@
 # KvLibadwaita
 
- Libadwaita style theme for Kvantum. Originally based on [Colloid-kde](https://github.com/vinceliuice/Colloid-kde).
+Libadwaita style theme for Kvantum. Originally based on
+[Colloid-kde](https://github.com/vinceliuice/Colloid-kde).
 
-## Whoops it's an info dump
-
-This project is not *currently* being actively maintained (although I'm reluctant to formally archive it because I might pick it up again someday) on account of me not currently using it and also being in busy PhD/life mode. If anyone wants to pick up maintenance, they are welcome to.
+This fork targets the current **libadwaita 1.10** palette and adds installer
+options for GNOME's accent color and the Qt focus rectangle.
 
 ## Installation
 
-```
-git clone https://github.com/GabePoel/KvLibadwaita.git
+```bash
+git clone https://github.com/hsnfirdaus/KvLibadwaita.git
 cd KvLibadwaita
 ./install.sh
 ```
 
-`install.sh` creates `~/.config/Kvantum` if it does not exist yet, so it also
-works on a fresh setup.
+`install.sh` creates `~/.config/Kvantum` if it does not exist yet, so it works
+on a fresh setup. Run it with `sudo` to install system-wide to
+`/usr/share/Kvantum`.
 
-To use your GNOME accent color (read from
-`org.gnome.desktop.interface accent-color`):
+### Options
 
-```
-./install.sh --accent
-```
+| Command | Result |
+| --- | --- |
+| `./install.sh` | Adwaita blue, no generic focus rectangle |
+| `./install.sh --accent` | Use the GNOME accent color from `gsettings` |
+| `./install.sh --accent=orange` | Use a specific accent color |
+| `./install.sh --focus=ring` | Solid accent focus ring |
+| `./install.sh --focus=none` | Disable the generic focus rectangle (default) |
+| `./install.sh --help` | Show all options |
 
-Or pick one explicitly:
+Valid accents: `blue`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`,
+`purple`, `slate`.
 
-```
-./install.sh --accent=orange
-```
+Qt/Kvantum cannot distinguish mouse focus from keyboard focus, so
+`--focus=none` is the closest match to GNOME's `:focus-visible` behavior.
+`--focus=ring` keeps a keyboard focus indicator, but it also appears after
+mouse clicks.
 
-Valid accents are `blue`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`,
-`purple`, and `slate`. The default is Adwaita blue.
+Alternatively, copy `src/KvLibadwaita` into `~/.config/Kvantum` manually. That
+skips the installer's accent and focus options.
 
-The generic Qt focus rectangle can also be controlled:
+The dark variant is `KvLibadwaitaDark`; select it in Kvantum Manager or use
+`-style kvantum-dark`.
+
+## What this fork changes
+
+- Full libadwaita 1.10 light/dark palette (`#fafafb`/`#222226`, `#1d1d20`,
+  `#2e2e32`, `#36363a`, etc.), including menus, tooltips, scrollbars, and
+  selection colors.
+- Updated widget radii: 9px buttons/entries/tabs/tooltips, 15px popovers,
+  9px menu-item highlights.
+- Corrected dark-mode surfaces, text colors, scrollbars, and the previously
+  invisible dark slider handle.
+- Optional GNOME accent colors and focus-ring handling.
+- `dev/palette.py` as a single source of truth for colors, accents, and focus
+  modes.
+
+## Development
 
 ```bash
-./install.sh --focus=none   # default: GNOME-like, no rectangle on mouse click
-./install.sh --focus=ring   # solid accent focus ring (also shows on mouse click)
+python3 dev/palette.py generate      # regenerate theme colors from the palette
+python3 dev/palette.py list-accents  # show the accent table
+python3 dev/palette.py accent --dest ~/.config/Kvantum --name orange
+python3 dev/palette.py focus --dest ~/.config/Kvantum --mode ring
 ```
 
-Qt/Kvantum cannot distinguish mouse focus from keyboard focus, so `none` is the
-closest match to GNOME's `:focus-visible` behavior.
+## Uninstall
 
-The theme follows libadwaita 1.10 colors and widget radii (buttons, entries,
-menus, menu items, tabs, and tooltips). The dark variant is
-`KvLibadwaitaDark`; select it in Kvantum Manager (or use `-style kvantum-dark`).
-
-Or just copy `src/KvLibadwaita` into `~/.config/Kvantum`.
+```bash
+./uninstall.sh
+```
 
 ## Preview
+
+Previews may show an older revision.
 
 ![Combined](images/combo.png)
 
