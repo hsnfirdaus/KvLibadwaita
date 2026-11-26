@@ -1,6 +1,9 @@
 # KvLibadwaita
 
-Libadwaita style theme for Kvantum. Originally based on
+Libadwaita style theme for Kvantum.
+
+Forked from [GabePoel/KvLibadwaita](https://github.com/GabePoel/KvLibadwaita)
+(upstream at `1f4e0be`), which is based on
 [Colloid-kde](https://github.com/vinceliuice/Colloid-kde).
 
 This fork targets the current **libadwaita 1.10** palette and adds installer
@@ -43,18 +46,50 @@ skips the installer's accent and focus options.
 The dark variant is `KvLibadwaitaDark`; select it in Kvantum Manager or use
 `-style kvantum-dark`.
 
-## What this fork changes
+## Changes from the original repo
 
-- Full libadwaita 1.10 light/dark palette (`#fafafb`/`#222226`, `#1d1d20`,
-  `#2e2e32`, `#36363a`, etc.), including menus, tooltips, scrollbars, and
-  selection colors.
-- Updated widget radii: 9px buttons/entries/tabs/tooltips, 15px popovers,
-  9px menu-item highlights.
-- Corrected dark-mode surfaces, text colors, scrollbars, and the previously
-  invisible dark slider handle.
-- Optional GNOME accent colors and focus-ring handling.
-- `dev/palette.py` as a single source of truth for colors, accents, and focus
-  modes.
+Compared with upstream `1f4e0be`:
+
+### Theme
+
+- Completed the libadwaita 1.10 palette for both light and dark. Upstream had
+  only a partial 1.7 pass on the light theme, and the dark variant still mixed
+  older 1.5/1.6 colors with a few 1.7 surfaces.
+  - Dark: window `#222226`, view/base `#1d1d20`, headerbar/sidebar `#2e2e32`,
+    popover/dialog `#36363a`, text `#ffffff`.
+  - Light: window `#fafafb`, text `#333338`, links `#0461be`.
+  - Fixed stale accents (`#3c84f7`, `#4285f4`, `#4990e7`) and the KDE link
+    colors (`#0057AE` / `#E040FB`).
+  - Light selection/highlight text is now white on the accent instead of
+    `#333333`.
+- Updated widget radii: 9px buttons/entries/combos/tabs/tooltips, 15px
+  popovers, 9px menu-item highlights, and 9px toolbar buttons.
+- Fixed the dark slider handle, which was previously invisible
+  (`#2c2c2c` on `#2c2c2c`); it is now `#d2d2d2`.
+- Updated scrollbars, progress bars, menus, tooltips, checkboxes, radios, and
+  item-view states with the 1.10-derived colors.
+- Added proper toolbar button hover/pressed/toggled geometry (the old
+  `tbutton` state produced a notched “I” highlight).
+- Added a 32px menu-item highlight with a 9px radius using
+  `frame.expansion` + custom `expand-menuitem-*` sprites.
+- Fixed the menu container’s left/right padding (`spread_menuitems=false`) and
+  reduced the gap between the menu bar and popup.
+- Replaced the dashed gray focus rectangle with no rectangle by default, or a
+  solid accent focus ring with `--focus=ring`.
+- Rewrote the KDE `.colors` schemes with the 1.10 palette.
+
+### Installer and tooling
+
+- `install.sh` creates `~/.config/Kvantum` before copying, fixing the original
+  `cp: target ...: No such file or directory` error.
+- Works from any directory, and supports system-wide installation via `sudo`.
+- Added `--accent[=NAME]`, `--accent=NAME`, and `--focus=none|ring`.
+- `uninstall.sh` removes the theme and color files and handles the
+  “not installed” case.
+- Added `dev/palette.py` as the single source of truth for colors, accents,
+  and focus modes.
+- `dev/build.py` now resolves paths from its own location instead of
+  `os.getcwd()`.
 
 ## Development
 
@@ -71,12 +106,22 @@ python3 dev/palette.py focus --dest ~/.config/Kvantum --mode ring
 ./uninstall.sh
 ```
 
+## Credits
+
+- [GabePoel/KvLibadwaita](https://github.com/GabePoel/KvLibadwaita) — the
+  original KvLibadwaita theme.
+- [Colloid-kde](https://github.com/vinceliuice/Colloid-kde) — the base theme
+  KvLibadwaita was derived from.
+- [Kvantum](https://github.com/tsujan/Kvantum) by Pedram Pourang (Tsu Jan).
+
 ## Preview
 
-Previews may show an older revision.
+Screenshots use the default Adwaita blue accent.
 
-![Combined](images/combo.png)
+![KvLibadwaita widget gallery](images/combo.png)
 
-![Light Version](images/sliders-light.png)
+![qBittorrent with KvLibadwaita Light](images/light.png)
 
-![Dark Version](images/sliders-dark.png)
+![qBittorrent with KvLibadwaita Dark](images/dark.png)
+
+![VLC with KvLibadwaita Dark](images/vlc-dark.png)
