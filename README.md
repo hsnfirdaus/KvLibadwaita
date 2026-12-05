@@ -12,7 +12,7 @@ options for GNOME's accent color and the Qt focus rectangle.
 ## Installation
 
 ```bash
-git clone https://github.com/hsnfirdaus/KvLibadwaita.git
+git clone https://github.com/sobatlinux/KvLibadwaita.git
 cd KvLibadwaita
 ./install.sh
 ```
